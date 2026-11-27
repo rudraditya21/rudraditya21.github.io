@@ -1,11 +1,9 @@
-'use client'
-
 const stack = [
   {
     category: 'Languages',
     tools: [
       'Python', 'Rust', 'C', 'C++', 'Go', 'Java', 'JavaScript', 'TypeScript',
-      'Perl', 'SQL', 'Bash', 'MATLAB', 'Dart', 'Erlang', 'Assembly',
+      'Perl', 'SQL', 'Bash', 'Dart', 'Erlang', 'Assembly',
     ],
   },
   {
@@ -28,37 +26,20 @@ const stack = [
 
 function StackRow({ item }: { item: typeof stack[0] }) {
   return (
-    <div className="flex flex-col gap-2 py-5 lg:grid lg:h-full lg:grid-cols-[3fr_7fr] lg:items-center lg:gap-10 lg:py-6">
-      <div>
-        <p
-          className="text-xl leading-snug text-foreground lg:text-2xl"
-          style={{ fontFamily: 'var(--font-unbounded)' }}
-        >
-          {item.category}
-        </p>
-      </div>
-
-      <p
-        className="text-sm leading-relaxed text-foreground/50 lg:pt-0.5"
-        style={{ fontFamily: 'var(--font-inter)' }}
-      >
-        {item.tools.join(', ')}
-      </p>
+    <div className="stack-row">
+      <h3>{item.category}</h3>
+      <p className="stack-list">{item.tools.join(' · ')}</p>
     </div>
   )
 }
 
 export default function Tools() {
   return (
-    <section className="px-12 py-16 md:py-24">
-      <h2
-        className="mb-10 whitespace-nowrap leading-[0.88] tracking-tight text-[clamp(1.15rem,calc((100vw-20rem)/18),3rem)]"
-        style={{ fontFamily: 'var(--font-unbounded)' }}
-      >
-        Stack
-      </h2>
-
-      <div className="divide-y divide-border lg:grid lg:grid-cols-1 lg:auto-rows-fr">
+    <section id="stack" className="content-section" aria-labelledby="stack-title">
+      <div className="section-heading">
+        <h2 id="stack-title">Stack</h2>
+      </div>
+      <div className="stack-table">
         {stack.map((item) => (
           <StackRow key={item.category} item={item} />
         ))}

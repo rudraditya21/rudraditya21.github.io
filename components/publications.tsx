@@ -1,7 +1,3 @@
-'use client'
-
-import { ArrowUpRight } from '@phosphor-icons/react'
-
 type Publication = {
   title: string
   conference: string
@@ -9,6 +5,14 @@ type Publication = {
   publisher: string
   year: number
   href?: string
+}
+
+function ArrowUpRight() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+      <path d="M7 17 17 7M8 7h9v9" />
+    </svg>
+  )
 }
 
 const publications: Publication[] = [
@@ -24,45 +28,39 @@ const publications: Publication[] = [
 
 function FeaturedPublication({ pub }: { pub: Publication }) {
   return (
-    <article className="rounded-2xl border border-border p-6 sm:p-8">
-      <h3 className="text-lg leading-snug text-foreground sm:text-xl" style={{ fontFamily: 'var(--font-unbounded)' }}>
-        {pub.title}
-      </h3>
-      <p className="mt-3 text-sm text-foreground/60" style={{ fontFamily: 'var(--font-inter)' }}>
-        {pub.conference} · {pub.publisher}
-      </p>
-      <p className="mt-5 text-sm leading-relaxed text-foreground/60" style={{ fontFamily: 'var(--font-inter)' }}>
-        {pub.abstract}
-      </p>
-      {pub.href && (
-        <a
-          href={pub.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center gap-1 text-sm text-foreground underline underline-offset-4 transition-opacity duration-200 hover:opacity-60"
-          style={{ fontFamily: 'var(--font-inter)' }}
-        >
-          View paper<ArrowUpRight size={14} />
-        </a>
-      )}
+    <article className="publication-card">
+      <div className="publication-year">{pub.year}</div>
+      <div>
+        <h3>{pub.title}</h3>
+        <p className="publication-venue">{pub.conference} · {pub.publisher}</p>
+        <p className="publication-abstract">{pub.abstract}</p>
+        {pub.href && (
+          <a
+            href={pub.href}
+            target="_blank"
+            rel="noreferrer"
+            className="publication-link"
+          >
+            View paper<ArrowUpRight />
+          </a>
+        )}
+      </div>
     </article>
   )
 }
 
 function PublicationIndexRow({ pub }: { pub: Publication }) {
   return (
-    <article className="flex flex-col gap-3 py-6 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+    <article className="publication-index-row">
       <div>
-        <h3 className="text-base leading-snug text-foreground sm:text-lg" style={{ fontFamily: 'var(--font-unbounded)' }}>{pub.title}</h3>
-        <p className="mt-2 text-sm text-foreground/60" style={{ fontFamily: 'var(--font-inter)' }}>
-          {pub.conference} · {pub.publisher}
-        </p>
+        <h3>{pub.title}</h3>
+        <p>{pub.conference} · {pub.publisher}</p>
       </div>
-      <div className="flex shrink-0 items-center gap-4 text-sm" style={{ fontFamily: 'var(--font-inter)' }}>
-        <span className="text-foreground/50">{pub.year}</span>
+      <div>
+        <span>{pub.year}</span>
         {pub.href && (
-          <a href={pub.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-foreground underline underline-offset-4">
-            Paper<ArrowUpRight size={14} />
+          <a href={pub.href} target="_blank" rel="noreferrer">
+            Paper<ArrowUpRight />
           </a>
         )}
       </div>
@@ -74,22 +72,17 @@ export default function Publications() {
   const [featured, ...index] = publications
 
   return (
-    <section className="px-12 py-16 md:py-24">
-      <h2
-        className="mb-10 whitespace-nowrap leading-[0.88] tracking-tight text-[clamp(1.15rem,calc((100vw-20rem)/18),3rem)]"
-        style={{ fontFamily: 'var(--font-unbounded)' }}
-      >
-        Publications
-      </h2>
+    <section id="publications" className="content-section" aria-labelledby="publications-title">
+      <div className="section-heading">
+        <h2 id="publications-title">Publications</h2>
+      </div>
 
       {featured && <FeaturedPublication pub={featured} />}
 
       {index.length > 0 && (
-        <div className="mt-12">
-          <p className="text-xs font-medium uppercase tracking-wider text-foreground/45" style={{ fontFamily: 'var(--font-inter)' }}>
-            Research index
-          </p>
-          <div className="mt-4 divide-y divide-border">
+        <div className="publication-index">
+          <p>Research index</p>
+          <div>
             {index.map((pub) => <PublicationIndexRow key={pub.title} pub={pub} />)}
           </div>
         </div>

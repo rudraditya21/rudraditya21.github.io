@@ -1,7 +1,4 @@
-'use client'
-
 import { socials } from '@/lib/data'
-import MagneticIcon from '@/components/magnetic-icon'
 
 function GithubIcon({ size = 20 }: { size?: number }) {
   return (
@@ -23,15 +20,6 @@ function TwitterIcon({ size = 20 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 512 512" fill="currentColor" aria-hidden="true">
       <path d="M389.2 48h70.6L305.6 224.2L487 464H345L233.7 318.6L106.5 464H35.8l164.9-188.5L26.8 48h145.6l100.5 132.9zm-24.8 373.8h39.1L151.1 88h-42z" />
-    </svg>
-  )
-}
-
-function YoutubeIcon({ size = 20 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 256 180" aria-hidden="true">
-      <path fill="currentColor" d="M250.346 28.075A32.18 32.18 0 0 0 227.69 5.418C207.824 0 127.87 0 127.87 0S47.912.164 28.046 5.582A32.18 32.18 0 0 0 5.39 28.24c-6.009 35.298-8.34 89.084.165 122.97a32.18 32.18 0 0 0 22.656 22.657c19.866 5.418 99.822 5.418 99.822 5.418s79.955 0 99.82-5.418a32.18 32.18 0 0 0 22.657-22.657c6.338-35.348 8.291-89.1-.164-123.134" />
-      <path fill="var(--background)" d="m102.421 128.06l66.328-38.418l-66.328-38.418z" />
     </svg>
   )
 }
@@ -60,18 +48,23 @@ function KaggleIcon({ size = 20 }: { size?: number }) {
   )
 }
 
-export default function Socials({ bright = false, compactOnMobile = false }: { bright?: boolean; compactOnMobile?: boolean }) {
+const items = [
+  { href: socials.github, label: 'GitHub', icon: <GithubIcon /> },
+  { href: socials.linkedin, label: 'LinkedIn', icon: <LinkedinIcon /> },
+  { href: socials.twitter, label: 'X', icon: <TwitterIcon /> },
+  { href: socials.medium, label: 'Medium', icon: <MediumIcon /> },
+  { href: socials.substack, label: 'Substack', icon: <SubstackIcon /> },
+  { href: socials.kaggle, label: 'Kaggle', icon: <KaggleIcon /> },
+]
+
+export default function Socials({ compact = false }: { compact?: boolean }) {
   return (
-    <div
-      className={`flex items-center ${compactOnMobile ? 'justify-center gap-3 [&_svg]:h-4 [&_svg]:w-4 sm:gap-5 sm:[&_svg]:h-5 sm:[&_svg]:w-5' : 'gap-5'}`}
-    >
-      <MagneticIcon href={socials.github} label="GitHub" className={bright ? 'text-foreground/85 hover:text-foreground' : ''}><GithubIcon size={20} /></MagneticIcon>
-      <MagneticIcon href={socials.linkedin} label="LinkedIn" className={bright ? 'text-foreground/85 hover:text-foreground' : ''}><LinkedinIcon size={20} /></MagneticIcon>
-      <MagneticIcon href={socials.twitter} label="Twitter" className={bright ? 'text-foreground/85 hover:text-foreground' : ''}><TwitterIcon size={20} /></MagneticIcon>
-      {/* <MagneticIcon href={socials.youtube}  label="YouTube"  className={bright ? 'text-foreground/85 hover:text-foreground' : ''}><YoutubeIcon size={20} /></MagneticIcon> */}
-      <MagneticIcon href={socials.medium} label="Medium" className={bright ? 'text-foreground/85 hover:text-foreground' : ''}><MediumIcon size={20} /></MagneticIcon>
-      <MagneticIcon href={socials.substack} label="Substack" className={bright ? 'text-foreground/85 hover:text-foreground' : ''}><SubstackIcon size={18} /></MagneticIcon>
-      <MagneticIcon href={socials.kaggle} label="Kaggle" className={bright ? 'text-foreground/85 hover:text-foreground' : ''}><KaggleIcon size={20} /></MagneticIcon>
+    <div className={`social-list${compact ? ' social-list-compact' : ''}`}>
+      {items.map((item) => (
+        <a key={item.label} href={item.href} target="_blank" rel="noreferrer" aria-label={item.label} title={item.label}>
+          {item.icon}<span>{item.label}</span>
+        </a>
+      ))}
     </div>
   )
 }

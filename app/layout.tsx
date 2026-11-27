@@ -1,27 +1,21 @@
 import type { Metadata } from "next";
-import { DM_Sans, Unbounded } from "next/font/google";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { DM_Sans } from "next/font/google";
 import "./globals.css";
 
 const dmSans = DM_Sans({
   weight: ['300', '400', '500', '600', '700'],
   subsets: ['latin'],
-  variable: '--font-inter',
-})
-
-const unbounded = Unbounded({
-  weight: ['400', '500', '600', '700'],
-  subsets: ['latin'],
-  variable: '--font-unbounded',
+  variable: '--font-dm-sans',
 })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://rudraditya21.github.io'),
-  title: 'Rudraditya Thakur',
-  description: 'Turning caffeine into products.',
+  title: 'Rudraditya Thakur — Portfolio',
+  description: 'The work, open-source projects, research, and technical stack of Rudraditya Thakur.',
+  alternates: { canonical: '/' },
   openGraph: {
     title: 'Rudraditya Thakur',
-    description: 'Turning caffeine into products.',
+    description: 'Work, open-source projects, research, and technical stack.',
     url: 'https://rudraditya21.github.io',
     siteName: 'Rudraditya Thakur',
     locale: 'en_US',
@@ -30,7 +24,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Rudraditya Thakur',
-    description: 'Turning caffeine into products.',
+    description: 'Work, open-source projects, research, and technical stack.',
   },
 };
 
@@ -40,10 +34,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${unbounded.variable}`}>
-      <body className="font-sans antialiased">
-        <TooltipProvider>{children}</TooltipProvider>
-      </body>
+    <html lang="en" className={dmSans.variable}>
+      <body>{children}</body>
     </html>
   );
 }

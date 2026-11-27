@@ -1,7 +1,3 @@
-'use client'
-
-import { ArrowUpRight } from '@phosphor-icons/react'
-
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 function fmt(d: Date) {
@@ -10,16 +6,11 @@ function fmt(d: Date) {
 
 function duration(start: Date, end: Date) {
   const total = (end.getFullYear() - start.getFullYear()) * 12 + end.getMonth() - start.getMonth()
-  const yrs = Math.floor(total / 12)
-  const mos = total % 12
-  if (yrs === 0) return `${mos} mo${mos !== 1 ? 's' : ''}`
-  if (mos === 0) return `${yrs} yr${yrs !== 1 ? 's' : ''}`
-  return `${yrs} yr${yrs !== 1 ? 's' : ''} ${mos} mo${mos !== 1 ? 's' : ''}`
-}
-
-function period(start: Date, end: Date | null) {
-  const to = end ?? new Date()
-  return `${fmt(start)} – ${end ? fmt(end) : 'Present'} · ${duration(start, to)}`
+  const years = Math.floor(total / 12)
+  const months = total % 12
+  if (years === 0) return `${months} mo${months !== 1 ? 's' : ''}`
+  if (months === 0) return `${years} yr${years !== 1 ? 's' : ''}`
+  return `${years} yr${years !== 1 ? 's' : ''} ${months} mo${months !== 1 ? 's' : ''}`
 }
 
 export type Job = {
@@ -38,7 +29,7 @@ const jobs: Job[] = [
     role: 'Kernel Developer (Contract)',
     start: new Date(2025, 6),
     end: new Date(2026, 6),
-    location: 'India · Remote',
+    location: 'Remote',
     href: 'https://cloudarmour.io/',
     description: [
       'Built a zero-copy Rust eBPF metrics ingestion pipeline using NATS JetStream and ClickHouse, processing 50K+ records/sec on 8 GB RAM.',
@@ -53,7 +44,7 @@ const jobs: Job[] = [
     role: 'Software Engineer (Contract)',
     start: new Date(2024, 2),
     end: new Date(2025, 5),
-    location: 'India · Remote',
+    location: 'Remote',
     description: [
       'Built a high-performance Perl XS wrapper over the MongoDB C driver, replacing an end-of-life client library.',
       'Developed concurrent Go ingestion and ETL pipelines integrating Ticketmaster, AllSportsDB, and SeatGeek into PostgreSQL.',
@@ -63,59 +54,38 @@ const jobs: Job[] = [
   },
 ]
 
-export function JobEntry({ job }: { job: Job }) {
+export function JobEntry({ job, eyebrow }: { job: Job; eyebrow?: string }) {
+  const period = job.end
+    ? `${fmt(job.start)} — ${fmt(job.end)} · ${duration(job.start, job.end)}`
+    : `${fmt(job.start)} — Present`
+
   return (
-    <div className="py-8 lg:py-10">
-      <div className="flex items-center justify-between gap-6">
-        <p className="text-xl leading-snug text-foreground lg:text-2xl" style={{ fontFamily: 'var(--font-unbounded)' }}>
-          {job.company}
-        </p>
-        {job.href && (
-          <a
-            href={job.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-0.5 text-xs font-medium uppercase tracking-wider text-foreground/60 underline underline-offset-2 transition-colors duration-200 hover:text-foreground"
-            style={{ fontFamily: 'var(--font-inter)' }}
-          >
-            Website<ArrowUpRight size={10} />
-          </a>
-        )}
+    <article className="timeline-entry">
+      <span className="timeline-dot" aria-hidden="true" />
+      <p className="timeline-date">{eyebrow ?? period}</p>
+      <div className="entry-title-row">
+        <div>
+          <h3>{job.company}</h3>
+          <p className="entry-role">{job.role} · {job.location}</p>
+        </div>
+        {job.href && <a className="entry-link" href={job.href} target="_blank" rel="noreferrer">Website <span aria-hidden="true">↗</span></a>}
       </div>
-
-      <div className="mt-3" style={{ fontFamily: 'var(--font-inter)' }}>
-        <p className="text-sm text-foreground/75">
-          {job.role} <span className="text-foreground/40">— {period(job.start, job.end)}</span>
-        </p>
-        <p className="mt-1 text-xs text-muted-foreground">{job.location}</p>
-      </div>
-
-      <ul className="mt-6 flex flex-col gap-2" style={{ fontFamily: 'var(--font-inter)' }}>
-        {job.description.map((point, i) => (
-          <li key={i} className="flex items-start gap-2 text-sm leading-relaxed text-foreground/50">
-            <span className="mt-2.25 h-1 w-1 shrink-0 rounded-full bg-foreground/30" />
-            {point}
-          </li>
-        ))}
+      {eyebrow && <p className="entry-period">{period}</p>}
+      <ul className="entry-points">
+        {job.description.map((point) => <li key={point}>{point}</li>)}
       </ul>
-    </div>
+    </article>
   )
 }
 
 export default function WorkExperience() {
   return (
-    <section className="px-12 py-16 md:py-24">
-      <h2
-        className="mb-10 whitespace-nowrap leading-[0.88] tracking-tight text-[clamp(1.15rem,calc((100vw-20rem)/18),3rem)]"
-        style={{ fontFamily: 'var(--font-unbounded)' }}
-      >
-        Work Experience
-      </h2>
-
-      <div className="divide-y divide-border">
-        {jobs.map((job) => (
-          <JobEntry key={job.company} job={job} />
-        ))}
+    <section id="experience" className="content-section" aria-labelledby="experience-title">
+      <div className="section-heading">
+        <h2 id="experience-title">Work Experience</h2>
+      </div>
+      <div className="timeline">
+        {jobs.map((job) => <JobEntry key={job.company} job={job} />)}
       </div>
     </section>
   )

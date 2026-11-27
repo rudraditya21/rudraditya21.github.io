@@ -1,12 +1,4 @@
-"use client"
-
-'use client'
-
-import { useState } from 'react'
-import { GithubLogoIcon, BrowserIcon } from '@phosphor-icons/react'
-import Link from 'next/link'
-
-type Project = {
+export type Project = {
   name: string
   description: string
   stack: string[]
@@ -14,17 +6,25 @@ type Project = {
   live?: string
 }
 
+function GithubIcon() {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.6 9.6 0 0 1 12 6.84a9.6 9.6 0 0 1 2.5.34c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+    </svg>
+  )
+}
+
 const data: Record<string, Project[]> = {
   Projects: [
     {
       name: 'DockUI',
-      description: 'Terminal dashboard for day-to-day Docker management, including container inspection, logs, compose projects, and resource cleanup from a TUI.',
+      description: 'Terminal dashboard for everyday Docker management.',
       stack: ['Rust', 'Docker', 'TUI'],
       github: 'https://github.com/rudraditya21/dockui',
     },
     {
       name: 'Devops.Scripts',
-      description: 'Production-grade DevOps automation library organized by domain with strict standards for script quality, safety, and documentation.',
+      description: 'Production-grade DevOps automation organized by domain.',
       stack: ['DevOps', 'Automation'],
       github: 'https://github.com/rudraditya21/devops.scripts',
     },
@@ -32,25 +32,25 @@ const data: Record<string, Project[]> = {
   Products: [
     {
       name: 'Gymm',
-      description: 'Workout tracking app for logging sessions, managing exercises and routines, reviewing history, and backing up data.',
+      description: 'Workout tracker for sessions, routines, history, and backups.',
       stack: ['Flutter', 'Dart', 'Riverpod', 'Hive'],
       github: 'https://github.com/rudraditya21/gymm',
     },
     {
       name: 'Grind',
-      description: 'Social accountability app for tracking daily tasks and routines, building streaks, and reviewing progress with analytics.',
+      description: 'Social accountability app for routines, streaks, and progress.',
       stack: ['Flutter', 'Dart', 'Hive', 'fl_chart'],
       github: 'https://github.com/rudraditya21/grind',
     },
     {
       name: 'Glyph',
-      description: 'Open-source visual workflow and diagram editor with a canvas-based node system, searchable catalog, history, and extensible architecture.',
+      description: 'Open-source visual workflow and diagram editor.',
       stack: ['Next.js', 'Canvas'],
       github: 'https://github.com/rudraditya21/glyph',
     },
     {
       name: 'Texedo',
-      description: 'Local open-source LaTeX editor inspired by Overleaf, built with Next.js, Postgres, and MinIO.',
+      description: 'Local open-source LaTeX editor inspired by Overleaf.',
       stack: ['Next.js', 'Postgres', 'MinIO'],
       github: 'https://github.com/rudraditya21/texedo',
     },
@@ -58,37 +58,37 @@ const data: Record<string, Project[]> = {
   Experiments: [
     {
       name: '16bit.cpu',
-      description: 'Small C project that emulates a custom 16-bit CPU and includes a tiny assembler.',
+      description: 'Custom 16-bit CPU emulator with a tiny assembler.',
       stack: ['C'],
       github: 'https://github.com/rudraditya21/16bit.cpu',
     },
     {
       name: 'rustchain',
-      description: 'Production-style minimal blockchain node in Rust with deterministic primitives, signed transactions, persistent storage, TCP P2P sync, JSON-RPC, and a CLI.',
+      description: 'Minimal Rust blockchain node with P2P sync, RPC, and CLI.',
       stack: ['Rust', 'Tokio', 'Axum', 'sled'],
       github: 'https://github.com/rudraditya21/rustchain',
     },
     {
       name: 'Aegis',
-      description: 'High-performance Rust firewall and IDS workspace with persistent system configuration.',
+      description: 'High-performance Rust firewall and intrusion detection system.',
       stack: ['Rust'],
       github: 'https://github.com/rudraditya21/aegis',
     },
     {
       name: '8051',
-      description: 'Full MCS-51/8051 microcontroller implementation in SystemVerilog with CPU core, peripherals, interrupt controller, and a Verilator testbench.',
+      description: 'MCS-51 microcontroller implementation in SystemVerilog.',
       stack: ['SystemVerilog', 'Verilator'],
       github: 'https://github.com/rudraditya21/8051',
     },
     {
       name: 'Lattice',
-      description: 'Small scientific computing language for reproducible numerics and statistical workflows with strict typing, tensors, a REPL, and optional GPU backends.',
+      description: 'Scientific language for reproducible numerical workflows.',
       stack: ['C', 'OpenCL', 'CUDA', 'Metal'],
       github: 'https://github.com/rudraditya21/lattice',
     },
     {
       name: 'Moonlight',
-      description: 'Rust-based modular security framework with a deterministic control plane for modules, sessions, campaigns, objectives, and advisory plans.',
+      description: 'Modular Rust security framework with a deterministic control plane.',
       stack: ['Rust'],
       github: 'https://github.com/rudraditya21/moonlight',
     },
@@ -96,25 +96,25 @@ const data: Record<string, Project[]> = {
   'Machine Learning': [
     {
       name: 'ViT-PyTorch',
-      description: 'Complete Vision Transformer implementation from scratch in PyTorch with CIFAR-10 training, schedulers, checkpointing, and unit tests.',
+      description: 'Vision Transformer implemented from scratch in PyTorch.',
       stack: ['PyTorch', 'Python'],
       github: 'https://github.com/rudraditya21/vit-pytorch',
     },
     {
       name: 'AlexNet.CPP',
-      description: 'From-scratch C++17 AlexNet inference engine with custom tensor operations and layer implementations including Conv2D, ReLU, LRN, pooling, and softmax.',
+      description: 'C++17 AlexNet inference engine with custom tensor operations.',
       stack: ['C++', 'OpenMP'],
       github: 'https://github.com/rudraditya21/alexnet.cpp',
     },
     {
       name: 'minAlphaFold2',
-      description: 'Compact educational AlphaFold2-style implementation with a minimal Evoformer, structure module, AF2 losses, and a PDB-based training pipeline.',
+      description: 'Compact educational AlphaFold2-style implementation.',
       stack: ['Python', 'PyTorch'],
       github: 'https://github.com/rudraditya21/minAlphaFold2',
     },
     {
       name: 'JAX-CNN-Examples',
-      description: 'Minimal JAX CNN model zoo with dozens of vision architectures, broad dataset support, and a quick training sanity-check CLI.',
+      description: 'Minimal JAX CNN model zoo with broad dataset support.',
       stack: ['JAX', 'Python'],
       github: 'https://github.com/rudraditya21/jax-cnn-examples',
     },
@@ -122,21 +122,21 @@ const data: Record<string, Project[]> = {
   'For Fun': [
     {
       name: 'Sudoku',
-      description: 'Enter a puzzle and let the solver find the solution instantly.',
+      description: 'Interactive Sudoku solver.',
       stack: ['Next.js', 'TypeScript', 'TailwindCSS'],
       github: 'https://github.com/rudraditya21/sudoku',
       live: 'https://rudraditya21.github.io/sudoku/',
     },
     {
       name: 'Typy',
-      description: 'Mechanical keyboard with sound. Desktop only.',
+      description: 'Desktop mechanical keyboard with sound.',
       stack: ['Next.js', 'TypeScript', 'TailwindCSS'],
       github: 'https://github.com/rudraditya21/typy',
       live: 'https://rudraditya21.github.io/typy/',
     },
     {
       name: 'Tipsy Type',
-      description: 'Minimal typing speed test with live stats, timer presets, and an animated keyboard UI. Desktop only.',
+      description: 'Desktop typing test with live stats and an animated keyboard.',
       stack: ['Next.js', 'TypeScript', 'TailwindCSS'],
       github: 'https://github.com/rudraditya21/tipsy-type',
       live: 'https://rudraditya21.github.io/tipsy-type/',
@@ -144,97 +144,50 @@ const data: Record<string, Project[]> = {
   ],
 }
 
-const filters = ['All', ...Object.keys(data)]
-
-function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="group flex min-h-56 flex-col rounded-2xl border border-border p-6 transition-colors duration-300 hover:bg-foreground sm:p-7">
-      <div className="flex items-start justify-between gap-4">
-        <p
-          className="text-lg leading-snug text-foreground transition-colors duration-300 group-hover:text-background sm:text-xl"
-          style={{ fontFamily: 'var(--font-unbounded)' }}
+    <article className="project-card">
+      {project.github ? (
+        <a
+          className="project-github"
+          href={project.github}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`${project.name} on GitHub`}
+          title={`${project.name} on GitHub`}
         >
-          {project.name}
-        </p>
-        <div className="flex shrink-0 items-center gap-2">
-          {project.github && (
-            <Link
-              className="text-foreground/60 transition-colors duration-300 hover:text-foreground group-hover:text-background/75 group-hover:hover:text-background"
-              href={project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${project.name} on GitHub`}
-            >
-              <GithubLogoIcon size={20} />
-            </Link>
-          )}
-          {project.live && (
-            <Link
-              className="text-foreground/60 transition-colors duration-300 hover:text-foreground group-hover:text-background/75 group-hover:hover:text-background"
-              href={project.live}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Visit ${project.name}`}
-            >
-              <BrowserIcon size={20} />
-            </Link>
-          )}
+          <GithubIcon />
+        </a>
+      ) : (
+        <span className="project-status" aria-label="Coming soon">Soon</span>
+      )}
+      <div className="project-card-content">
+        <div className="project-card-heading">
+          <h3>{project.name}</h3>
         </div>
-      </div>
-
-      <p className="mt-6 flex-1 text-sm leading-relaxed text-foreground/60 transition-colors duration-300 group-hover:text-background/75" style={{ fontFamily: 'var(--font-inter)' }}>
-        {project.description}
-      </p>
-
-      <div className="mt-6 flex flex-wrap gap-2" style={{ fontFamily: 'var(--font-inter)' }}>
-        {project.stack.map((tech) => (
-          <span key={tech} className="rounded-full border border-border px-2.5 py-1 text-xs text-foreground/65 transition-colors duration-300 group-hover:border-background/30 group-hover:text-background/80">
-            {tech}
-          </span>
-        ))}
+        <p className="project-description">{project.description}</p>
       </div>
     </article>
   )
 }
 
 export default function Projects() {
-  const [activeFilter, setActiveFilter] = useState('All')
-  const projects = activeFilter === 'All' ? Object.values(data).flat() : data[activeFilter]
-
   return (
-    <section className="px-12 py-16 md:py-24">
-      <h2
-        className="mb-10 whitespace-nowrap leading-[0.88] tracking-tight text-[clamp(1.15rem,calc((100vw-20rem)/18),3rem)]"
-        style={{ fontFamily: 'var(--font-unbounded)' }}
-      >
-        Projects
-      </h2>
-
-      <div className="mb-8 flex flex-wrap gap-x-5 gap-y-3" style={{ fontFamily: 'var(--font-inter)' }}>
-        {filters.map((filter) => {
-          const active = filter === activeFilter
-          return (
-            <button
-              key={filter}
-              type="button"
-              onClick={() => setActiveFilter(filter)}
-              className="border-b pb-1 text-sm transition-colors"
-              style={{
-                borderColor: active ? 'var(--foreground)' : 'transparent',
-                color: active ? 'var(--foreground)' : 'var(--muted-foreground)',
-              }}
-            >
-              {filter}
-            </button>
-          )
-        })}
+    <section id="projects" className="content-section" aria-labelledby="projects-title">
+      <div className="section-heading">
+        <h2 id="projects-title">Projects</h2>
       </div>
-
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {projects.map((project) => (
-          <ProjectCard key={project.name} project={project} />
-        ))}
-      </div>
+      {Object.entries(data).map(([category, projects]) => (
+        <div className="project-group" key={category}>
+          <div className="project-group-heading">
+            <h3>{category}</h3>
+            <span>{String(projects.length).padStart(2, '0')}</span>
+          </div>
+          <div className="project-grid">
+            {projects.map((project) => <ProjectCard key={project.name} project={project} />)}
+          </div>
+        </div>
+      ))}
     </section>
   )
 }
