@@ -3,9 +3,7 @@ import SectionHeading from '@/components/section-heading'
 export type Project = {
   name: string
   description: string
-  stack: string[]
   github?: string
-  live?: string
 }
 
 function GithubIcon() {
@@ -17,43 +15,47 @@ function GithubIcon() {
 }
 
 const data: Record<string, Project[]> = {
-  Projects: [
+  Featured: [
     {
       name: 'DockUI',
       description: 'Terminal dashboard for everyday Docker management.',
-      stack: ['Rust', 'Docker', 'TUI'],
       github: 'https://github.com/rudraditya21/dockui',
     },
     {
       name: 'Devops.Scripts',
       description: 'Production-grade DevOps automation organized by domain.',
-      stack: ['DevOps', 'Automation'],
       github: 'https://github.com/rudraditya21/devops.scripts',
+    },
+    {
+      name: 'rustchain',
+      description: 'Minimal Rust blockchain node with P2P sync, RPC, and CLI.',
+      github: 'https://github.com/rudraditya21/rustchain',
+    },
+    {
+      name: 'Aegis',
+      description: 'High-performance Rust firewall and intrusion detection system.',
+      github: 'https://github.com/rudraditya21/aegis',
     },
   ],
   Products: [
     {
       name: 'Gymm',
       description: 'Workout tracker for sessions, routines, history, and backups.',
-      stack: ['Flutter', 'Dart', 'Riverpod', 'Hive'],
       github: 'https://github.com/rudraditya21/gymm',
     },
     {
       name: 'Grind',
       description: 'Social accountability app for routines, streaks, and progress.',
-      stack: ['Flutter', 'Dart', 'Hive', 'fl_chart'],
       github: 'https://github.com/rudraditya21/grind',
     },
     {
       name: 'Glyph',
       description: 'Open-source visual workflow and diagram editor.',
-      stack: ['Next.js', 'Canvas'],
       github: 'https://github.com/rudraditya21/glyph',
     },
     {
       name: 'Texedo',
       description: 'Local open-source LaTeX editor inspired by Overleaf.',
-      stack: ['Next.js', 'Postgres', 'MinIO'],
       github: 'https://github.com/rudraditya21/texedo',
     },
   ],
@@ -61,37 +63,21 @@ const data: Record<string, Project[]> = {
     {
       name: '16bit.cpu',
       description: 'Custom 16-bit CPU emulator with a tiny assembler.',
-      stack: ['C'],
       github: 'https://github.com/rudraditya21/16bit.cpu',
-    },
-    {
-      name: 'rustchain',
-      description: 'Minimal Rust blockchain node with P2P sync, RPC, and CLI.',
-      stack: ['Rust', 'Tokio', 'Axum', 'sled'],
-      github: 'https://github.com/rudraditya21/rustchain',
-    },
-    {
-      name: 'Aegis',
-      description: 'High-performance Rust firewall and intrusion detection system.',
-      stack: ['Rust'],
-      github: 'https://github.com/rudraditya21/aegis',
     },
     {
       name: '8051',
       description: 'MCS-51 microcontroller implementation in SystemVerilog.',
-      stack: ['SystemVerilog', 'Verilator'],
       github: 'https://github.com/rudraditya21/8051',
     },
     {
       name: 'Lattice',
       description: 'Scientific language for reproducible numerical workflows.',
-      stack: ['C', 'OpenCL', 'CUDA', 'Metal'],
       github: 'https://github.com/rudraditya21/lattice',
     },
     {
       name: 'Moonlight',
       description: 'Modular Rust security framework with a deterministic control plane.',
-      stack: ['Rust'],
       github: 'https://github.com/rudraditya21/moonlight',
     },
   ],
@@ -99,25 +85,21 @@ const data: Record<string, Project[]> = {
     {
       name: 'ViT-PyTorch',
       description: 'Vision Transformer implemented from scratch in PyTorch.',
-      stack: ['PyTorch', 'Python'],
       github: 'https://github.com/rudraditya21/vit-pytorch',
     },
     {
       name: 'AlexNet.CPP',
       description: 'C++17 AlexNet inference engine with custom tensor operations.',
-      stack: ['C++', 'OpenMP'],
       github: 'https://github.com/rudraditya21/alexnet.cpp',
     },
     {
       name: 'minAlphaFold2',
       description: 'Compact educational AlphaFold2-style implementation.',
-      stack: ['Python', 'PyTorch'],
       github: 'https://github.com/rudraditya21/minAlphaFold2',
     },
     {
       name: 'JAX-CNN-Examples',
       description: 'Minimal JAX CNN model zoo with broad dataset support.',
-      stack: ['JAX', 'Python'],
       github: 'https://github.com/rudraditya21/jax-cnn-examples',
     },
   ],
@@ -125,33 +107,27 @@ const data: Record<string, Project[]> = {
     {
       name: 'Sudoku',
       description: 'Interactive Sudoku solver.',
-      stack: ['Next.js', 'TypeScript', 'TailwindCSS'],
       github: 'https://github.com/rudraditya21/sudoku',
-      live: 'https://rudraditya21.github.io/sudoku/',
     },
     {
       name: 'Typy',
       description: 'Desktop mechanical keyboard with sound.',
-      stack: ['Next.js', 'TypeScript', 'TailwindCSS'],
       github: 'https://github.com/rudraditya21/typy',
-      live: 'https://rudraditya21.github.io/typy/',
     },
     {
       name: 'Tipsy Type',
       description: 'Desktop typing test with live stats and an animated keyboard.',
-      stack: ['Next.js', 'TypeScript', 'TailwindCSS'],
       github: 'https://github.com/rudraditya21/tipsy-type',
-      live: 'https://rudraditya21.github.io/tipsy-type/',
     },
   ],
 }
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="grid grid-cols-[42px_minmax(0,1fr)] items-center gap-[15px] rounded-xl px-3.5 py-3 transition-colors hover:bg-surface max-sm:px-2">
+    <article className="grid grid-cols-[42px_minmax(0,1fr)] items-center gap-[15px] rounded-xl border border-transparent px-3.5 py-3 transition-[transform,background-color,border-color] duration-150 hover:border-line hover:bg-surface active:scale-[.99] max-sm:px-2">
       {project.github ? (
         <a
-          className="grid size-[42px] place-items-center rounded-[10px] border border-line bg-surface-raised text-[#d4d1ca] transition-colors hover:border-line-bright hover:bg-[#1d1d19] hover:text-foreground"
+          className="grid size-[42px] place-items-center rounded-[10px] border border-line bg-surface-raised text-[#d4d1ca] transition-[transform,background-color,border-color,color] duration-150 hover:border-line-bright hover:bg-[#1d1d19] hover:text-foreground active:scale-[.96]"
           href={project.github}
           target="_blank"
           rel="noreferrer"
@@ -161,11 +137,11 @@ export function ProjectCard({ project }: { project: Project }) {
           <GithubIcon />
         </a>
       ) : (
-        <span className="grid size-[42px] place-items-center rounded-[10px] border border-line bg-surface-raised text-[9px] font-semibold uppercase tracking-[.08em] text-faint" aria-label="Coming soon">Soon</span>
+        <span className="grid size-[42px] place-items-center rounded-[10px] border border-line bg-surface-raised text-xs font-semibold uppercase tracking-[.08em] text-faint" aria-label="Coming soon">Soon</span>
       )}
       <div className="min-w-0">
         <h3 className="m-0 text-sm font-medium leading-[1.3] tracking-[-.025em]">{project.name}</h3>
-        <p className="mt-0.5 overflow-hidden text-ellipsis whitespace-nowrap text-xs leading-[1.4] text-muted">{project.description}</p>
+        <p className="mt-0.5 line-clamp-2 text-sm leading-[1.4] text-muted sm:line-clamp-1">{project.description}</p>
       </div>
     </article>
   )
@@ -177,9 +153,8 @@ export default function Projects() {
       <SectionHeading id="projects-title">Projects</SectionHeading>
       {Object.entries(data).map(([category, projects]) => (
         <div className="mt-12 first:mt-0" key={category}>
-          <div className="mb-4 flex items-baseline justify-between">
+          <div className="mb-4 flex items-baseline">
             <h3 className="m-0 text-xs font-medium uppercase tracking-[.12em] text-[#d4d1ca]">{category}</h3>
-            <span className="text-[11px] text-faint">{String(projects.length).padStart(2, '0')}</span>
           </div>
           <div className="grid grid-cols-2 gap-x-[26px] gap-y-1.5 max-sm:grid-cols-1">
             {projects.map((project) => <ProjectCard key={project.name} project={project} />)}

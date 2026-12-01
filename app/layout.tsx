@@ -1,9 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { DM_Sans } from "next/font/google";
 import "./globals.css";
 
 const dmSans = DM_Sans({
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600'],
   subsets: ['latin'],
   variable: '--font-dm-sans',
 })
@@ -28,6 +28,14 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  colorScheme: 'dark',
+  themeColor: '#090909',
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -35,7 +43,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={dmSans.variable}>
-      <body className="min-w-80 bg-background bg-[radial-gradient(circle_at_8%_24%,rgba(72,88,110,.12),transparent_26rem),radial-gradient(circle_at_92%_48%,rgba(55,72,96,.1),transparent_30rem),radial-gradient(circle_at_18%_78%,rgba(68,82,104,.09),transparent_28rem)] bg-fixed font-sans text-sm leading-[1.6] text-foreground antialiased">{children}</body>
+      <body className="min-w-80 bg-background bg-[radial-gradient(circle_at_8%_24%,rgba(72,88,110,.12),transparent_26rem),radial-gradient(circle_at_92%_48%,rgba(55,72,96,.1),transparent_30rem),radial-gradient(circle_at_18%_78%,rgba(68,82,104,.09),transparent_28rem)] bg-fixed font-sans text-base leading-[1.6] text-foreground antialiased max-[860px]:bg-scroll">{children}</body>
     </html>
   );
 }

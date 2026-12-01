@@ -5,13 +5,11 @@ const contributions: Project[] = [
   {
     name: 'Impulse Proxy',
     description: 'Rust edge proxy supporting HTTP/1.1, HTTP/2, HTTP/3, and QUIC.',
-    stack: ['Rust', 'HTTP/3', 'QUIC'],
     github: 'https://github.com/Supernova-Labs-Org/impulse',
   },
   {
     name: 'Parallax',
     description: 'Open Source Experiment Tracking Platform.',
-    stack: [],
   },
 ]
 

@@ -41,11 +41,10 @@ export default function Home() {
             <div className="flex items-end justify-between gap-10 rounded-[20px] border border-line bg-surface p-[42px] max-sm:block max-sm:p-7">
               <div>
                 <h3 className="m-0 max-w-[650px] text-[clamp(1.4rem,3.5vw,2.5rem)] font-medium leading-[1.15] tracking-[-.045em]">Easy to reach.</h3>
-                <p className="mt-4 text-xs text-muted">{EMAIL}</p>
+                <p className="mt-4 text-sm text-muted">{EMAIL}</p>
               </div>
-              <a className="inline-flex shrink-0 items-center rounded-full bg-foreground px-[18px] py-[11px] text-[13px] font-semibold text-background transition-colors hover:bg-accent max-sm:mt-7" href={`mailto:${EMAIL}`}>Get in touch</a>
+              <a className="inline-flex shrink-0 items-center rounded-full bg-foreground px-[18px] py-[11px] text-sm font-semibold text-background transition-[transform,background-color] duration-150 hover:bg-accent active:scale-[.97] max-sm:mt-7" href={`mailto:${EMAIL}`}>Get in touch</a>
             </div>
-            <div className="mt-[26px]"><Socials /></div>
           </section>
         </div>
       </main>

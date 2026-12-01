@@ -53,8 +53,10 @@ body::before {
 }
 
 a,
-button {
+button,
+summary {
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 :focus-visible {
@@ -95,6 +97,16 @@ button {
 @media (max-width: 860px) {
   html {
     scroll-padding-top: 5rem;
+  }
+}
+
+@media (pointer: coarse) {
+  body {
+    background-attachment: scroll !important;
+  }
+
+  body::before {
+    display: none;
   }
 }
 

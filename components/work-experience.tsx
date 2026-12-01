@@ -67,11 +67,11 @@ export function JobEntry({ job }: { job: Job }) {
       <div className="mt-4 flex items-start justify-between gap-6 max-sm:block">
         <div>
           <h3 className="m-0 text-[clamp(1.2rem,2.4vw,1.7rem)] leading-[1.2] tracking-[-.035em]">{job.company}</h3>
-          <p className="mt-[7px] text-[13px] text-muted">{job.role} · {job.location}</p>
+          <p className="mt-[7px] text-sm text-muted">{job.role} · {job.location}</p>
         </div>
-        {job.href && <a className="inline-flex shrink-0 items-center gap-[5px] border-b border-line-bright pb-px text-xs text-[#cbc8c1] transition-colors hover:border-accent hover:text-accent max-sm:mt-3.5" href={job.href} target="_blank" rel="noreferrer">Website <span aria-hidden="true">↗</span></a>}
+        {job.href && <a className="inline-flex shrink-0 items-center border-b border-line-bright pb-px text-sm text-[#cbc8c1] transition-colors hover:border-accent hover:text-accent active:text-foreground/70 max-sm:mt-3.5" href={job.href} target="_blank" rel="noreferrer">Website</a>}
       </div>
-      <ul className="mt-7 grid list-none gap-[11px] p-0 text-[13px] leading-[1.7] text-muted">
+      <ul className="mt-7 grid list-none gap-[11px] p-0 text-sm leading-[1.7] text-muted">
         {job.description.map((point) => <li className="relative pl-[18px] before:absolute before:left-0 before:text-faint before:content-['—']" key={point}>{point}</li>)}
       </ul>
     </article>

@@ -29,8 +29,8 @@ const stack = [
 function StackRow({ item }: { item: typeof stack[0] }) {
   return (
     <div className="grid grid-cols-[210px_minmax(0,1fr)] gap-9 border-b border-line py-5 max-[860px]:grid-cols-[165px_minmax(0,1fr)] max-[860px]:gap-6 max-sm:grid-cols-1 max-sm:gap-[7px] max-sm:py-[17px]">
-      <h3 className="mt-0.5 text-[13px] font-medium text-[#d5d1ca]">{item.category}</h3>
-      <p className="m-0 text-xs leading-[1.75] text-muted">{item.tools.join(' · ')}</p>
+      <h3 className="mt-0.5 text-sm font-medium text-[#d5d1ca]">{item.category}</h3>
+      <p className="m-0 text-sm leading-[1.75] text-muted">{item.tools.join(' · ')}</p>
     </div>
   )
 }
