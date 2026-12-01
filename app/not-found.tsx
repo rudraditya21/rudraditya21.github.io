@@ -2,20 +2,16 @@ import Link from 'next/link'
 
 export default function NotFound() {
   return (
-    <div className="not-found">
-      <h1
-        className="not-found-title"
-      >
+    <div className="flex min-h-svh flex-col items-center justify-center p-6 text-center">
+      <h1 className="m-0 text-[clamp(5rem,25vw,10rem)] leading-none tracking-[-.08em]">
         404
       </h1>
-      <p
-        className="not-found-copy"
-      >
+      <p className="mt-[18px] mb-[26px] text-muted">
         This page doesn't exist.
       </p>
       <Link
         href="/"
-        className="not-found-link"
+        className="border-b border-line-bright text-foreground"
       >
         Back home
       </Link>

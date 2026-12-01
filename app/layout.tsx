@@ -11,11 +11,11 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL('https://rudraditya21.github.io'),
   title: 'Rudraditya Thakur — Portfolio',
-  description: 'The work, open-source projects, research, and technical stack of Rudraditya Thakur.',
+  description: 'Portfolio Website',
   alternates: { canonical: '/' },
   openGraph: {
     title: 'Rudraditya Thakur',
-    description: 'Work, open-source projects, research, and technical stack.',
+    description: 'Portfolio Website',
     url: 'https://rudraditya21.github.io',
     siteName: 'Rudraditya Thakur',
     locale: 'en_US',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Rudraditya Thakur',
-    description: 'Work, open-source projects, research, and technical stack.',
+    description: 'Portfolio Website',
   },
 };
 
@@ -35,7 +35,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={dmSans.variable}>
-      <body>{children}</body>
+      <body className="min-w-80 bg-background bg-[radial-gradient(circle_at_8%_24%,rgba(72,88,110,.12),transparent_26rem),radial-gradient(circle_at_92%_48%,rgba(55,72,96,.1),transparent_30rem),radial-gradient(circle_at_18%_78%,rgba(68,82,104,.09),transparent_28rem)] bg-fixed font-sans text-sm leading-[1.6] text-foreground antialiased">{children}</body>
     </html>
   );
 }

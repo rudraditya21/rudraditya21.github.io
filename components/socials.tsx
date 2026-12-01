@@ -59,10 +59,10 @@ const items = [
 
 export default function Socials({ compact = false }: { compact?: boolean }) {
   return (
-    <div className={`social-list${compact ? ' social-list-compact' : ''}`}>
+    <div className={`flex items-center gap-x-[22px] gap-y-3 [&_svg]:size-[18px] ${compact ? 'flex-nowrap gap-[15px]' : 'flex-wrap'}`}>
       {items.map((item) => (
-        <a key={item.label} href={item.href} target="_blank" rel="noreferrer" aria-label={item.label} title={item.label}>
-          {item.icon}<span>{item.label}</span>
+        <a className="inline-flex items-center gap-2 text-xs text-muted transition-colors hover:text-foreground" key={item.label} href={item.href} target="_blank" rel="noreferrer" aria-label={item.label} title={item.label}>
+          {item.icon}<span className={compact ? 'sr-only' : undefined}>{item.label}</span>
         </a>
       ))}
     </div>

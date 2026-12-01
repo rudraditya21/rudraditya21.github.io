@@ -1,3 +1,5 @@
+import SectionHeading from '@/components/section-heading'
+
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
 
 function fmt(d: Date) {
@@ -54,25 +56,23 @@ const jobs: Job[] = [
   },
 ]
 
-export function JobEntry({ job, eyebrow }: { job: Job; eyebrow?: string }) {
+export function JobEntry({ job }: { job: Job }) {
   const period = job.end
     ? `${fmt(job.start)} — ${fmt(job.end)} · ${duration(job.start, job.end)}`
     : `${fmt(job.start)} — Present`
 
   return (
-    <article className="timeline-entry">
-      <span className="timeline-dot" aria-hidden="true" />
-      <p className="timeline-date">{eyebrow ?? period}</p>
-      <div className="entry-title-row">
+    <article className="relative pb-12 last:pb-0">
+      <p className="m-0 text-xs text-faint">{period}</p>
+      <div className="mt-4 flex items-start justify-between gap-6 max-sm:block">
         <div>
-          <h3>{job.company}</h3>
-          <p className="entry-role">{job.role} · {job.location}</p>
+          <h3 className="m-0 text-[clamp(1.2rem,2.4vw,1.7rem)] leading-[1.2] tracking-[-.035em]">{job.company}</h3>
+          <p className="mt-[7px] text-[13px] text-muted">{job.role} · {job.location}</p>
         </div>
-        {job.href && <a className="entry-link" href={job.href} target="_blank" rel="noreferrer">Website <span aria-hidden="true">↗</span></a>}
+        {job.href && <a className="inline-flex shrink-0 items-center gap-[5px] border-b border-line-bright pb-px text-xs text-[#cbc8c1] transition-colors hover:border-accent hover:text-accent max-sm:mt-3.5" href={job.href} target="_blank" rel="noreferrer">Website <span aria-hidden="true">↗</span></a>}
       </div>
-      {eyebrow && <p className="entry-period">{period}</p>}
-      <ul className="entry-points">
-        {job.description.map((point) => <li key={point}>{point}</li>)}
+      <ul className="mt-7 grid list-none gap-[11px] p-0 text-[13px] leading-[1.7] text-muted">
+        {job.description.map((point) => <li className="relative pl-[18px] before:absolute before:left-0 before:text-faint before:content-['—']" key={point}>{point}</li>)}
       </ul>
     </article>
   )
@@ -80,11 +80,9 @@ export function JobEntry({ job, eyebrow }: { job: Job; eyebrow?: string }) {
 
 export default function WorkExperience() {
   return (
-    <section id="experience" className="content-section" aria-labelledby="experience-title">
-      <div className="section-heading">
-        <h2 id="experience-title">Work Experience</h2>
-      </div>
-      <div className="timeline">
+    <section id="experience" className="pt-14 pb-24 max-sm:pb-[78px]" aria-labelledby="experience-title">
+      <SectionHeading id="experience-title">Work Experience</SectionHeading>
+      <div>
         {jobs.map((job) => <JobEntry key={job.company} job={job} />)}
       </div>
     </section>

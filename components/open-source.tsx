@@ -1,4 +1,5 @@
 import { ProjectCard, type Project } from '@/components/projects'
+import SectionHeading from '@/components/section-heading'
 
 const contributions: Project[] = [
   {
@@ -16,11 +17,9 @@ const contributions: Project[] = [
 
 export default function OpenSource() {
   return (
-    <section id="open-source" className="content-section" aria-labelledby="open-source-title">
-      <div className="section-heading">
-        <h2 id="open-source-title">Open Source</h2>
-      </div>
-      <div className="project-grid">
+    <section id="open-source" className="py-24 max-sm:py-[78px]" aria-labelledby="open-source-title">
+      <SectionHeading id="open-source-title">Open Source</SectionHeading>
+      <div className="grid grid-cols-2 gap-x-[26px] gap-y-1.5 max-sm:grid-cols-1">
         {contributions.map((project) => <ProjectCard key={project.name} project={project} />)}
       </div>
     </section>

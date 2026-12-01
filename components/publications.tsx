@@ -1,3 +1,5 @@
+import SectionHeading from '@/components/section-heading'
+
 type Publication = {
   title: string
   conference: string
@@ -28,18 +30,18 @@ const publications: Publication[] = [
 
 function FeaturedPublication({ pub }: { pub: Publication }) {
   return (
-    <article className="publication-card">
-      <div className="publication-year">{pub.year}</div>
+    <article className="grid grid-cols-[110px_minmax(0,1fr)] gap-[34px] rounded-[18px] border border-line bg-surface p-[34px] max-sm:grid-cols-1 max-sm:gap-4 max-sm:p-6">
+      <div className="text-xs text-accent">{pub.year}</div>
       <div>
-        <h3>{pub.title}</h3>
-        <p className="publication-venue">{pub.conference} · {pub.publisher}</p>
-        <p className="publication-abstract">{pub.abstract}</p>
+        <h3 className="m-0 text-[clamp(1.1rem,2.1vw,1.5rem)] leading-[1.35] tracking-[-.025em]">{pub.title}</h3>
+        <p className="mt-3 text-xs text-muted">{pub.conference} · {pub.publisher}</p>
+        <p className="my-6 text-xs leading-[1.7] text-muted">{pub.abstract}</p>
         {pub.href && (
           <a
             href={pub.href}
             target="_blank"
             rel="noreferrer"
-            className="publication-link"
+            className="inline-flex items-center gap-[5px] border-b border-line-bright pb-px text-xs text-[#cbc8c1] transition-colors hover:border-accent hover:text-accent"
           >
             View paper<ArrowUpRight />
           </a>
@@ -51,15 +53,15 @@ function FeaturedPublication({ pub }: { pub: Publication }) {
 
 function PublicationIndexRow({ pub }: { pub: Publication }) {
   return (
-    <article className="publication-index-row">
+    <article className="flex justify-between gap-[30px] border-b border-line py-[22px]">
       <div>
-        <h3>{pub.title}</h3>
-        <p>{pub.conference} · {pub.publisher}</p>
+        <h3 className="m-0 leading-[1.35] tracking-[-.025em]">{pub.title}</h3>
+        <p className="text-xs text-muted">{pub.conference} · {pub.publisher}</p>
       </div>
-      <div>
-        <span>{pub.year}</span>
+      <div className="flex shrink-0 gap-[18px] text-xs">
+        <span className="text-muted">{pub.year}</span>
         {pub.href && (
-          <a href={pub.href} target="_blank" rel="noreferrer">
+          <a className="inline-flex items-center gap-1" href={pub.href} target="_blank" rel="noreferrer">
             Paper<ArrowUpRight />
           </a>
         )}
@@ -72,16 +74,14 @@ export default function Publications() {
   const [featured, ...index] = publications
 
   return (
-    <section id="publications" className="content-section" aria-labelledby="publications-title">
-      <div className="section-heading">
-        <h2 id="publications-title">Publications</h2>
-      </div>
+    <section id="publications" className="py-24 max-sm:py-[78px]" aria-labelledby="publications-title">
+      <SectionHeading id="publications-title">Publications</SectionHeading>
 
       {featured && <FeaturedPublication pub={featured} />}
 
       {index.length > 0 && (
-        <div className="publication-index">
-          <p>Research index</p>
+        <div className="mt-12">
+          <p className="text-[11px] uppercase tracking-[.12em] text-faint">Research index</p>
           <div>
             {index.map((pub) => <PublicationIndexRow key={pub.title} pub={pub} />)}
           </div>

@@ -1,3 +1,5 @@
+import SectionHeading from '@/components/section-heading'
+
 export type Project = {
   name: string
   description: string
@@ -146,10 +148,10 @@ const data: Record<string, Project[]> = {
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="project-card">
+    <article className="grid grid-cols-[42px_minmax(0,1fr)] items-center gap-[15px] rounded-xl px-3.5 py-3 transition-colors hover:bg-surface max-sm:px-2">
       {project.github ? (
         <a
-          className="project-github"
+          className="grid size-[42px] place-items-center rounded-[10px] border border-line bg-surface-raised text-[#d4d1ca] transition-colors hover:border-line-bright hover:bg-[#1d1d19] hover:text-foreground"
           href={project.github}
           target="_blank"
           rel="noreferrer"
@@ -159,13 +161,11 @@ export function ProjectCard({ project }: { project: Project }) {
           <GithubIcon />
         </a>
       ) : (
-        <span className="project-status" aria-label="Coming soon">Soon</span>
+        <span className="grid size-[42px] place-items-center rounded-[10px] border border-line bg-surface-raised text-[9px] font-semibold uppercase tracking-[.08em] text-faint" aria-label="Coming soon">Soon</span>
       )}
-      <div className="project-card-content">
-        <div className="project-card-heading">
-          <h3>{project.name}</h3>
-        </div>
-        <p className="project-description">{project.description}</p>
+      <div className="min-w-0">
+        <h3 className="m-0 text-sm font-medium leading-[1.3] tracking-[-.025em]">{project.name}</h3>
+        <p className="mt-0.5 overflow-hidden text-ellipsis whitespace-nowrap text-xs leading-[1.4] text-muted">{project.description}</p>
       </div>
     </article>
   )
@@ -173,17 +173,15 @@ export function ProjectCard({ project }: { project: Project }) {
 
 export default function Projects() {
   return (
-    <section id="projects" className="content-section" aria-labelledby="projects-title">
-      <div className="section-heading">
-        <h2 id="projects-title">Projects</h2>
-      </div>
+    <section id="projects" className="py-24 max-sm:py-[78px]" aria-labelledby="projects-title">
+      <SectionHeading id="projects-title">Projects</SectionHeading>
       {Object.entries(data).map(([category, projects]) => (
-        <div className="project-group" key={category}>
-          <div className="project-group-heading">
-            <h3>{category}</h3>
-            <span>{String(projects.length).padStart(2, '0')}</span>
+        <div className="mt-12 first:mt-0" key={category}>
+          <div className="mb-4 flex items-baseline justify-between">
+            <h3 className="m-0 text-xs font-medium uppercase tracking-[.12em] text-[#d4d1ca]">{category}</h3>
+            <span className="text-[11px] text-faint">{String(projects.length).padStart(2, '0')}</span>
           </div>
-          <div className="project-grid">
+          <div className="grid grid-cols-2 gap-x-[26px] gap-y-1.5 max-sm:grid-cols-1">
             {projects.map((project) => <ProjectCard key={project.name} project={project} />)}
           </div>
         </div>
